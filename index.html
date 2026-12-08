@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>髪抜きっ！</title>
+    <title>髪抜きっ！＆髭抜きっ！</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;900&display=swap" rel="stylesheet">
     
@@ -21,6 +21,7 @@
         input {
             user-select: auto;
             -webkit-user-select: auto;
+            font-size: 16px !important;
         }
 
         html, body {
@@ -71,14 +72,14 @@
     <div id="hud" class="hidden absolute top-0 left-0 w-full p-3 sm:p-4 pointer-events-none flex flex-col gap-2 z-20">
         <div class="flex justify-between items-start w-full gap-2">
             <div class="bg-gray-900/90 backdrop-blur-md border-2 border-orange-500 rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 shadow-xl text-white">
-                <div class="text-[10px] sm:text-xs font-bold text-orange-400">のこり毛根</div>
+                <div id="remainLabel" class="text-[10px] sm:text-xs font-bold text-orange-400">のこり毛根</div>
                 <div class="text-lg sm:text-2xl font-black leading-none">
                     <span id="remainCount">10,000</span><span class="text-xs ml-1 text-gray-400">本</span>
                 </div>
             </div>
 
             <div class="bg-gray-900/90 backdrop-blur-md border-2 border-emerald-400 rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 shadow-xl text-white">
-                <div class="text-[10px] sm:text-xs font-bold text-emerald-400">所持毛髪 (通貨)</div>
+                <div id="currencyLabel" class="text-[10px] sm:text-xs font-bold text-emerald-400">所持毛髪 (通貨)</div>
                 <div class="text-lg sm:text-2xl font-black leading-none text-emerald-300">
                     <span id="hairCurrency">0</span><span class="text-xs ml-1 text-gray-400">本</span>
                 </div>
@@ -89,6 +90,17 @@
                 <div id="timerDisplay" class="text-lg sm:text-2xl font-black font-mono leading-none">
                     0.00<span class="text-xs ml-0.5 text-gray-400">秒</span>
                 </div>
+            </div>
+        </div>
+
+        <!-- 髭モード限定：1.5倍増殖カウントダウンバー -->
+        <div id="beardRegrowBox" class="hidden w-full max-w-lg mx-auto bg-indigo-950/90 backdrop-blur-md border-2 border-indigo-400 rounded-2xl px-3 py-1.5 shadow-xl">
+            <div class="flex justify-between items-center text-[11px] font-black mb-1">
+                <span class="text-indigo-300">🧔 残存ヒゲ1.5倍増殖まで</span>
+                <span id="beardRegrowText" class="text-yellow-300 font-mono text-xs">15.0秒</span>
+            </div>
+            <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden border border-indigo-800">
+                <div id="beardRegrowFill" class="h-full bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 transition-all duration-75" style="width: 100%;"></div>
             </div>
         </div>
 
@@ -137,7 +149,7 @@
             <div class="flex justify-between items-center mb-3">
                 <div>
                     <h2 class="text-xl sm:text-2xl font-black text-emerald-400">🛒 毛根アップグレード</h2>
-                    <p class="text-xs text-gray-400">抜いた髪の毛を消費して脱毛スキルを強化！</p>
+                    <p class="text-xs text-gray-400">抜いた毛を消費して脱毛スキルを強化！</p>
                 </div>
                 <div class="bg-gray-800 border border-emerald-500/50 rounded-2xl px-3 py-1.5 text-right">
                     <div class="text-[10px] text-gray-400">所持毛髪</div>
@@ -152,7 +164,7 @@
                             <span class="font-black text-sm sm:text-base text-white">🥢 精密ピンセット</span>
                             <span id="upgGrabLv" class="bg-emerald-900 text-emerald-300 text-xs font-black px-2 py-0.5 rounded-lg">Lv.1</span>
                         </div>
-                        <p class="text-xs text-gray-400 mt-0.5">指で髪をキャッチする吸着範囲が拡大する</p>
+                        <p class="text-xs text-gray-400 mt-0.5">指で毛をキャッチする吸着範囲が拡大する</p>
                     </div>
                     <button id="buyGrabBtn" onclick="buyUpgrade('grab')" class="btn-pop bg-emerald-600 disabled:bg-gray-700 disabled:text-gray-500 text-white font-black text-xs sm:text-sm py-2.5 px-3.5 rounded-xl shrink-0 border-b-4 border-emerald-900 disabled:border-gray-800">
                         <span id="costGrab">15 本</span>
@@ -206,14 +218,14 @@
 
     <!-- タイトル画面 -->
     <div id="titleScreen" class="absolute inset-0 bg-black/55 backdrop-blur-xs flex flex-col items-center justify-center p-4 z-30">
-        <div class="bg-gray-900/95 border-4 border-orange-500 rounded-3xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl text-white">
+        <div class="bg-gray-900/95 border-4 border-orange-500 rounded-3xl p-6 sm:p-7 max-w-md w-full text-center shadow-2xl text-white">
             <div onclick="tapSecretBadge()" class="cursor-pointer active:scale-95 transition-transform inline-block bg-orange-500/20 border border-orange-400 text-orange-300 font-black text-xs px-3 py-1 rounded-full mb-2">
                 プチっと爽快！
             </div>
 
             <!-- 11回タップすると現れる秘密のパスワード入力欄 -->
             <div id="secretBox" style="display: none;" class="mb-3 bg-black/80 border border-red-500/70 rounded-xl p-2.5 items-center justify-center gap-2">
-                <input id="secretInput" type="text" placeholder="パスワードを入力..." onkeydown="if(event.key==='Enter') checkSecretPassword()" class="bg-gray-800 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg border border-gray-600 focus:outline-none focus:border-red-500 w-36 text-center">
+                <input id="secretInput" type="text" placeholder="パスワードを入力..." onkeydown="if(event.key==='Enter') checkSecretPassword()" class="bg-gray-800 text-white text-base font-bold px-3 py-1.5 rounded-lg border border-gray-600 focus:outline-none focus:border-red-500 w-36 text-center">
                 <button onclick="checkSecretPassword()" class="btn-pop bg-red-600 hover:bg-red-500 text-white font-black text-xs px-3 py-1.5 rounded-lg">
                     解除
                 </button>
@@ -223,23 +235,32 @@
                 10,000本の<br>
                 <span class="text-orange-500">髪抜きっ！！</span>
             </h1>
-            <div class="bg-gray-800/90 rounded-2xl p-3.5 mb-5 text-left text-xs sm:text-sm text-gray-300 space-y-1.5 border border-gray-700">
-                <p>👆 <strong class="text-white">1本ずつスワイプ抜去：</strong>しなやかな毛を1本ずつスワイプして引き抜け！</p>
-                <p>✨ <strong class="text-white">レア毛ボーナス：</strong>200本に1本の黄金毛で+30本！</p>
+            <div class="bg-gray-800/90 rounded-2xl p-3 mb-4 text-left text-xs text-gray-300 space-y-1 border border-gray-700">
+                <p>👆 <strong class="text-white">髪モード：</strong>頭頂部の10,000本をスワイプ抜去！</p>
+                <p>🧔 <strong class="text-indigo-300">髭モード：</strong>15秒ごとに<span class="text-yellow-300 font-black">残った髭が1.5倍に増殖</span>！</p>
                 <p>🩸 <strong class="text-white">力加減に注意：</strong>強すぎると<span class="text-red-400 font-black">大出血＆頭爆発</span>！</p>
             </div>
 
-            <div class="mb-5">
-                <button onclick="startGame()" class="w-full btn-pop bg-gradient-to-r from-orange-500 via-amber-500 to-red-500 text-white font-black text-lg sm:text-xl py-4 px-6 rounded-2xl shadow-lg border-b-4 border-red-900 flex items-center justify-between">
-                    <span>🔥 人間密度アタック</span>
-                    <span class="bg-black/35 px-3 py-1 rounded-xl text-sm">10,000本</span>
+            <div class="space-y-2.5 mb-4">
+                <button onclick="startGame('HAIR')" class="w-full btn-pop bg-gradient-to-r from-orange-500 via-amber-500 to-red-500 text-white font-black text-base sm:text-lg py-3.5 px-5 rounded-2xl shadow-lg border-b-4 border-red-900 flex items-center justify-between">
+                    <span>🔥 髪モード（標準）</span>
+                    <span id="hairBtnBadge" class="bg-black/35 px-3 py-1 rounded-xl text-xs sm:text-sm">10,000本</span>
+                </button>
+
+                <button onclick="startGame('BEARD')" class="w-full btn-pop bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-black text-base sm:text-lg py-3.5 px-5 rounded-2xl shadow-lg border-b-4 border-indigo-950 flex items-center justify-between">
+                    <span>🧔 髭ver（15秒で1.5倍増殖）</span>
+                    <span id="beardBtnBadge" class="bg-black/35 px-3 py-1 rounded-xl text-xs sm:text-sm">1,500本〜</span>
                 </button>
             </div>
 
-            <div class="bg-black/50 rounded-2xl p-3 border border-gray-700 text-xs sm:text-sm text-gray-300">
+            <div class="bg-black/50 rounded-2xl p-3 border border-gray-700 text-xs text-gray-300 space-y-1">
                 <div class="flex justify-between font-bold">
-                    <span>🏆 人間密度 (10,000本) 最速記録:</span>
+                    <span>🏆 髪モード 最速記録:</span>
                     <span id="bestTimeDisplay" class="text-orange-400 font-black">--.-- 秒</span>
+                </div>
+                <div class="flex justify-between font-bold">
+                    <span>🏆 髭ver 最速記録:</span>
+                    <span id="bestBeardTimeDisplay" class="text-indigo-300 font-black">--.-- 秒</span>
                 </div>
             </div>
         </div>
@@ -254,7 +275,7 @@
             <h2 class="text-2xl sm:text-3xl font-black text-yellow-400 mb-1">
                 ✨ 完・全・脱・毛 ✨
             </h2>
-            <p class="text-gray-300 font-bold text-xs sm:text-sm mb-4">10,000本すべて抜き去りピッカピカ！</p>
+            <p id="resultSubText" class="text-gray-300 font-bold text-xs sm:text-sm mb-4">すべて抜き去りピッカピカ！</p>
 
             <div class="bg-gray-800 border-2 border-yellow-500/50 rounded-2xl p-4 mb-5">
                 <div class="text-xs font-bold text-gray-400 mb-1">クリアタイム</div>
@@ -271,7 +292,7 @@
                 <button onclick="backToTitle()" class="flex-1 btn-pop bg-gray-700 hover:bg-gray-600 text-gray-200 font-black py-3.5 px-4 rounded-2xl border-b-4 border-gray-900">
                     タイトルへ
                 </button>
-                <button onclick="startGame()" class="w-3/5 btn-pop bg-gradient-to-r from-orange-500 to-amber-500 text-white font-black py-3.5 px-4 rounded-2xl shadow-lg border-b-4 border-orange-800 text-lg">
+                <button onclick="startGame(currentMode)" class="w-3/5 btn-pop bg-gradient-to-r from-orange-500 to-amber-500 text-white font-black py-3.5 px-4 rounded-2xl shadow-lg border-b-4 border-orange-800 text-lg">
                     もう一回抜く！
                 </button>
             </div>
@@ -298,7 +319,7 @@
                 <button onclick="backToTitle()" class="flex-1 btn-pop bg-gray-800 hover:bg-gray-700 text-gray-300 font-black py-3.5 px-4 rounded-2xl border-b-4 border-black">
                     タイトルへ
                 </button>
-                <button onclick="startGame()" class="w-3/5 btn-pop bg-gradient-to-r from-red-600 to-rose-600 text-white font-black py-3.5 px-4 rounded-2xl shadow-lg border-b-4 border-red-900 text-lg">
+                <button onclick="startGame(currentMode)" class="w-3/5 btn-pop bg-gradient-to-r from-red-600 to-rose-600 text-white font-black py-3.5 px-4 rounded-2xl shadow-lg border-b-4 border-red-900 text-lg">
                     リベンジする！
                 </button>
             </div>
@@ -347,6 +368,19 @@
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
                 osc.connect(gain); gain.connect(this.ctx.destination);
                 osc.start(now); osc.stop(now + 0.2);
+            }
+            playRegrow() {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(110, now);
+                osc.frequency.exponentialRampToValueAtTime(330, now + 0.35);
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+                osc.connect(gain); gain.connect(this.ctx.destination);
+                osc.start(now); osc.stop(now + 0.4);
             }
             playSlip() {
                 if (!this.ctx) return;
@@ -414,10 +448,9 @@
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
 
-        // 静止している9,999本の髪を1枚の画像としてキャッシュする専用キャンバス
         const hairCacheCanvas = document.createElement('canvas');
         const hairCacheCtx = hairCacheCanvas.getContext('2d');
-        let hairCacheDirty = true; // trueになった時だけ再描画する
+        let hairCacheDirty = true;
 
         let width = 0, height = 0, dpr = 1;
         let headCenterX = 0, headCenterY = 0;
@@ -449,9 +482,17 @@
         window.addEventListener('resize', resizeCanvas);
 
         /**
-         * ゲーム状態・アップグレード変数
+         * ゲーム状態・モード・アップグレード変数
          */
+        let currentMode = 'HAIR'; // 'HAIR'（髪モード） または 'BEARD'（髭ver）
+        let secretUnlocked100k = false;
         let TOTAL_HAIRS = 10000;
+        let initialTargetHairs = 10000;
+
+        // 髭モード専用：1.5倍増殖タイマー（15秒ごと）
+        const BEARD_REGROW_INTERVAL = 15.0;
+        let beardRegrowTimer = BEARD_REGROW_INTERVAL;
+
         let gameState = 'TITLE';
         let remainingHairs = TOTAL_HAIRS;
         let hairCurrency = 0;
@@ -475,10 +516,10 @@
         function getRequiredPullDist() { return Math.max(14, 42 - (upgrades.speed.lv - 1) * 3.0); }
 
         /**
-         * 10,000本の髪の毛＆空間グリッド
+         * 毛の生成（髪モード＆髭ver対応）＆空間グリッド
          */
         let hairs = [];
-        let activeMovingHairs = []; // 弾かれて揺れている少数の毛だけを管理
+        let activeMovingHairs = [];
         const GRID_SIZE = 28;
         let spatialGrid = new Map();
 
@@ -499,19 +540,41 @@
             }
         }
 
-        function generateHairs() {
-            hairs = [];
-            activeMovingHairs = [];
-            const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-            const UNIFIED_HAIR_COLOR = '#1a1a20'; // すべての髪の色を統一
+        // 1本分の毛データを作成するヘルパー関数
+        function createSingleHairObj(id, mode) {
+            const UNIFIED_HAIR_COLOR = '#1a1a20';
+            let nx = 0, ny = 0, flowAngle = 0, length = 30, curveBend = 0;
 
-            for (let i = 0; i < TOTAL_HAIRS; i++) {
-                const t = i / TOTAL_HAIRS;
-                const theta = i * goldenAngle;
-
+            if (mode === 'BEARD') {
+                // ★髭モード：口周り・アゴ・もみあげに剛毛が生える！
+                const zone = Math.random();
+                if (zone < 0.22) {
+                    // 口ひげ（鼻の下〜口の上）
+                    nx = (Math.random() - 0.5) * 0.62;
+                    ny = 0.40 + Math.random() * 0.09;
+                } else {
+                    // アゴひげ＆頬ひげ（U字ライン）
+                    const angle = Math.PI * (0.08 + Math.random() * 0.84); // 下半分のU字
+                    const band = 0.55 + Math.random() * 0.36;
+                    nx = Math.cos(angle) * band * 0.92;
+                    ny = 0.25 + Math.sin(angle) * band * 0.72;
+                    // 口の真ん中（唇エリア）は避ける
+                    if (Math.abs(nx) < 0.24 && ny > 0.50 && ny < 0.68) {
+                        ny = 0.70 + Math.random() * 0.22;
+                    }
+                }
+                // 髭は下向きにピンと張った剛毛
+                flowAngle = Math.PI * 0.5 + nx * 0.35 + (Math.random() - 0.5) * 0.35;
+                length = 14 + Math.random() * 14; // 髪より短く太い
+                curveBend = (nx >= 0 ? 1 : -1) * (2 + Math.random() * 4);
+            } else {
+                // ★髪モード：頭頂部〜側頭部
+                const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+                const t = (id % 10000) / 10000;
+                const theta = id * goldenAngle;
                 const r = Math.pow(t, 0.56);
-                let nx = Math.cos(theta) * r * 0.98;
-                let ny = -0.36 + Math.sin(theta) * r * 0.68;
+                nx = Math.cos(theta) * r * 0.98;
+                ny = -0.36 + Math.sin(theta) * r * 0.68;
 
                 const foreheadLimit = -0.26 + Math.pow(Math.abs(nx), 1.8) * 0.34;
                 if (ny > foreheadLimit) ny = foreheadLimit - Math.random() * 0.18;
@@ -523,28 +586,79 @@
                     ny = (ny + 0.1) * scale - 0.1;
                 }
 
-                const flowAngle = Math.PI * 0.5 + nx * 0.65 + (Math.random() - 0.5) * 0.25;
-                const length = 26 + Math.random() * 22 + (1 - r) * 10;
-                const curveBend = (nx >= 0 ? 1 : -1) * (6 + Math.random() * 8);
-
-                let rareType = 'normal';
-                const rand = Math.random();
-                if (rand < 1 / 20000) rareType = 'rainbow';
-                else if (rand < 1 / 200) rareType = 'gold';
-
-                const hObj = {
-                    id: i, active: true,
-                    nx, ny,
-                    rootX: 0, rootY: 0, tipX: 0, tipY: 0, ctrlX: 0, ctrlY: 0,
-                    restTipX: 0, restTipY: 0, restCtrlX: 0, restCtrlY: 0,
-                    velTipX: 0, velTipY: 0,
-                    flowAngle, length, curveBend, color: UNIFIED_HAIR_COLOR, rareType,
-                    isGrabbed: false, isMoving: false
-                };
-                hairs.push(hObj);
+                flowAngle = Math.PI * 0.5 + nx * 0.65 + (Math.random() - 0.5) * 0.25;
+                length = 26 + Math.random() * 22 + (1 - r) * 10;
+                curveBend = (nx >= 0 ? 1 : -1) * (6 + Math.random() * 8);
             }
 
+            let rareType = 'normal';
+            const rand = Math.random();
+            if (rand < 1 / 20000) rareType = 'rainbow';
+            else if (rand < 1 / 200) rareType = 'gold';
+
+            return {
+                id, active: true,
+                nx, ny,
+                rootX: 0, rootY: 0, tipX: 0, tipY: 0, ctrlX: 0, ctrlY: 0,
+                restTipX: 0, restTipY: 0, restCtrlX: 0, restCtrlY: 0,
+                velTipX: 0, velTipY: 0,
+                flowAngle, length, curveBend, color: UNIFIED_HAIR_COLOR, rareType,
+                isGrabbed: false, isMoving: false
+            };
+        }
+
+        function generateHairs() {
+            hairs = [];
+            activeMovingHairs = [];
+            for (let i = 0; i < TOTAL_HAIRS; i++) {
+                hairs.push(createSingleHairObj(i, currentMode));
+            }
             repositionAllHairs();
+        }
+
+        // ★髭ver専用：残っている髭が1.5倍（＋0.5倍分追加）に増殖する！
+        function regrowBeard1_5x() {
+            if (remainingHairs <= 0) return;
+
+            // 上限ガード（重くなりすぎないよう最大150,000本まで）
+            const maxCap = 150000;
+            const addCount = Math.min(maxCap - remainingHairs, Math.max(1, Math.ceil(remainingHairs * 0.5)));
+            if (addCount <= 0) return;
+
+            const startId = hairs.length;
+            for (let i = 0; i < addCount; i++) {
+                const h = createSingleHairObj(startId + i, 'BEARD');
+                // 座標セット
+                h.rootX = headCenterX + h.nx * headRadiusX;
+                h.rootY = headCenterY + h.ny * headRadiusY;
+                const endX = h.rootX + Math.cos(h.flowAngle) * h.length;
+                const endY = h.rootY + Math.sin(h.flowAngle) * h.length;
+                const midX = (h.rootX + endX) * 0.5 + h.curveBend;
+                const midY = (h.rootY + endY) * 0.5 + 3;
+                h.restTipX = endX; h.restTipY = endY;
+                h.restCtrlX = midX; h.restCtrlY = midY;
+                h.tipX = endX; h.tipY = endY;
+                h.ctrlX = midX; h.ctrlY = midY;
+                hairs.push(h);
+            }
+
+            remainingHairs += addCount;
+            remainCountEl.textContent = remainingHairs.toLocaleString();
+            rebuildSpatialGrid();
+            hairCacheDirty = true;
+
+            sfx.playRegrow();
+            screenShake = 8;
+            particles.push({
+                type: 'text',
+                text: `🧔 ヒゲ1.5倍増殖!! (+${addCount.toLocaleString()}本)`,
+                color: '#c084fc',
+                x: headCenterX - 110,
+                y: headCenterY + headRadiusY * 0.55,
+                vx: 0,
+                vy: -1.4,
+                life: 1.8
+            });
         }
 
         function repositionAllHairs() {
@@ -570,14 +684,13 @@
             hairCacheDirty = true;
         }
 
-        // ★超軽量化の要：静止している髪を1枚の画像としてオフスクリーンキャンバスに焼き付ける
         function rebuildHairCache() {
             hairCacheCtx.clearRect(0, 0, width, height);
             hairCacheCtx.lineCap = 'round';
             hairCacheCtx.strokeStyle = '#1a1a20';
-            hairCacheCtx.lineWidth = 1.35;
+            // 髭モードは太めの剛毛（1.95px）、髪モードはしなやか（1.35px）
+            hairCacheCtx.lineWidth = currentMode === 'BEARD' ? 1.95 : 1.35;
 
-            // すべての静止している髪を一括パスで爆速描画
             hairCacheCtx.beginPath();
             for (let i = 0; i < hairs.length; i++) {
                 const h = hairs[i];
@@ -677,7 +790,9 @@
                 vy: Math.sin(pullAngle) * (3 + Math.random() * 3) - 2,
                 angle: pullAngle, vAngle: (Math.random() - 0.5) * 0.3, life: 1.0
             });
-            const words = ['スポッ！', 'スッ！', 'プチッ！', '快感！'];
+            const words = currentMode === 'BEARD'
+                ? ['ジョリッ！', 'スポッ！', 'プチッ！', 'スッキリ！']
+                : ['スポッ！', 'スッ！', 'プチッ！', '快感！'];
             particles.push({
                 type: 'text', text: words[Math.floor(Math.random() * words.length)],
                 color: '#fde047', x: x + (Math.random() - 0.5) * 20, y: y - 10,
@@ -738,8 +853,8 @@
             ctx.closePath();
             ctx.fill(); ctx.stroke();
 
-            // 頭頂部のツヤ
-            const baldRatio = 1 - (remainingHairs / TOTAL_HAIRS);
+            // 髭モードのときは最初からツルピカ頭頂部（ツヤ強調）＋青ひげ剃り跡ベース
+            const baldRatio = currentMode === 'BEARD' ? 0.9 : (1 - (remainingHairs / initialTargetHairs));
             if (baldRatio > 0.05) {
                 ctx.save();
                 ctx.globalAlpha = Math.min(0.75, baldRatio * 0.85);
@@ -754,11 +869,21 @@
                 ctx.restore();
             }
 
+            // 髭モード時は口周りにうっすら青ひげの陰影をつける
+            if (currentMode === 'BEARD' && remainingHairs > 0) {
+                ctx.save();
+                ctx.globalAlpha = Math.min(0.28, (remainingHairs / initialTargetHairs) * 0.28);
+                ctx.fillStyle = '#1e293b';
+                ctx.beginPath();
+                ctx.ellipse(0, headRadiusY * 0.65, headRadiusX * 0.68, headRadiusY * 0.34, 0, 0, Math.PI);
+                ctx.fill();
+                ctx.restore();
+            }
+
             // 顔パーツ
             const isPain = painTimer > 0;
-            const isCritical = bloodLevel >= 80; // 出血危険度80%以上の瀕死状態
+            const isCritical = bloodLevel >= 80;
 
-            // 80%以上のときは顔面が赤黒く紅潮する
             if (isCritical) {
                 ctx.save();
                 ctx.fillStyle = 'rgba(220, 20, 20, 0.32)';
@@ -786,7 +911,6 @@
                 const ey = headRadiusY * 0.06;
 
                 if (isCritical) {
-                    // ★出血80%以上：見開いた白目＋黒目が上を向いて裏返る絶叫目！
                     ctx.fillStyle = '#ffffff';
                     ctx.beginPath();
                     ctx.ellipse(ex, ey, 18, 12, side * -0.1, 0, Math.PI * 2);
@@ -795,7 +919,6 @@
                     ctx.lineWidth = 2.5;
                     ctx.stroke();
 
-                    // 上まぶたの裏に消えかける黒目（白目むき）
                     ctx.save();
                     ctx.beginPath();
                     ctx.ellipse(ex, ey, 17, 11, side * -0.1, 0, Math.PI * 2);
@@ -828,7 +951,6 @@
                     ctx.fill();
                 }
 
-                // 眉毛（80%以上はハの字に大きく歪む苦悶眉）
                 ctx.fillStyle = '#18181b';
                 ctx.beginPath();
                 if (isCritical) {
@@ -847,7 +969,6 @@
                 ctx.fill();
             });
 
-            // 80%以上のときは額から冷や汗が垂れる
             if (isCritical) {
                 ctx.fillStyle = 'rgba(186, 230, 253, 0.85)';
                 [-0.65, 0.72].forEach((sx, idx) => {
@@ -879,51 +1000,40 @@
             ctx.moveTo(headRadiusX * 0.58, headRadiusY * 0.29); ctx.lineTo(headRadiusX * 0.53, headRadiusY * 0.36);
             ctx.stroke();
 
-            // 無精ヒゲ
-            ctx.fillStyle = 'rgba(30, 30, 35, 0.38)';
-            for (let i = 0; i < 45; i++) {
-                const bx = ((i * 37) % 100 - 50) * 0.014 * headRadiusX;
-                const by = headRadiusY * (0.56 + ((i * 53) % 34) * 0.01);
-                ctx.fillRect(bx, by, 2, 2);
-            }
-
             // 口
             if (isCritical) {
-                // ★出血80%以上：大口を開けて絶叫するマジで痛そうな口！
                 ctx.fillStyle = '#450a0a';
                 ctx.strokeStyle = '#290d09';
                 ctx.lineWidth = 3;
                 ctx.beginPath();
-                ctx.ellipse(0, headRadiusY * 0.64, 28, 22, 0, 0, Math.PI * 2);
+                ctx.ellipse(0, headRadiusY * 0.60, 26, 20, 0, 0, Math.PI * 2);
                 ctx.fill(); ctx.stroke();
 
-                // 舌の描画
                 ctx.fillStyle = '#e11d48';
                 ctx.beginPath();
-                ctx.ellipse(0, headRadiusY * 0.71, 16, 10, 0, 0, Math.PI * 2);
+                ctx.ellipse(0, headRadiusY * 0.67, 15, 9, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // 上下の歯
                 ctx.fillStyle = '#f8fafc';
-                ctx.fillRect(-18, headRadiusY * 0.52, 36, 6);
-                ctx.fillRect(-16, headRadiusY * 0.72, 32, 5);
+                ctx.fillRect(-16, headRadiusY * 0.49, 32, 5);
+                ctx.fillRect(-14, headRadiusY * 0.68, 28, 5);
             } else if (isPain) {
                 ctx.fillStyle = '#450a0a';
                 ctx.strokeStyle = '#290d09';
                 ctx.lineWidth = 2.5;
                 ctx.beginPath();
-                ctx.roundRect(-24, headRadiusY * 0.52, 48, 16, 6);
+                ctx.roundRect(-22, headRadiusY * 0.51, 44, 14, 6);
                 ctx.fill(); ctx.stroke();
                 ctx.fillStyle = '#f8fafc';
-                ctx.fillRect(-20, headRadiusY * 0.53, 40, 6);
-                ctx.fillRect(-20, headRadiusY * 0.53 + 8, 40, 6);
+                ctx.fillRect(-18, headRadiusY * 0.52, 36, 5);
+                ctx.fillRect(-18, headRadiusY * 0.52 + 7, 36, 5);
             } else {
                 ctx.strokeStyle = '#4a2114';
                 ctx.lineWidth = 3.8;
                 ctx.lineCap = 'round';
                 ctx.beginPath();
-                ctx.moveTo(-26, headRadiusY * 0.62);
-                ctx.quadraticCurveTo(0, headRadiusY * 0.50, 26, headRadiusY * 0.62);
+                ctx.moveTo(-24, headRadiusY * 0.59);
+                ctx.quadraticCurveTo(0, headRadiusY * 0.48, 24, headRadiusY * 0.59);
                 ctx.stroke();
             }
 
@@ -931,19 +1041,18 @@
         }
 
         /**
-         * 髪の毛の超軽量描画＆物理更新
+         * 髪の毛＆髭の超軽量描画＆物理更新
          */
         function updateAndDrawHairs(shakeX, shakeY, now) {
             if (hairCacheDirty) {
                 rebuildHairCache();
             }
 
-            // 1. キャッシュされた静止毛を1枚の画像として爆速描画！
             ctx.drawImage(hairCacheCanvas, shakeX, shakeY, width, height);
 
             ctx.lineCap = 'round';
+            const baseLineWidth = currentMode === 'BEARD' ? 1.95 : 1.35;
 
-            // 2. 指を離してプルンと揺れ戻っている少数の毛だけ計算・描画
             for (let i = activeMovingHairs.length - 1; i >= 0; i--) {
                 const h = activeMovingHairs[i];
                 if (!h.active || h.isGrabbed) {
@@ -965,19 +1074,18 @@
                     h.ctrlX = h.restCtrlX; h.ctrlY = h.restCtrlY;
                     h.isMoving = false;
                     activeMovingHairs.splice(i, 1);
-                    hairCacheDirty = true; // 静止したのでキャッシュ画像に戻す
+                    hairCacheDirty = true;
                     continue;
                 }
 
                 ctx.strokeStyle = h.color;
-                ctx.lineWidth = 1.35;
+                ctx.lineWidth = baseLineWidth;
                 ctx.beginPath();
                 ctx.moveTo(h.rootX + shakeX, h.rootY + shakeY);
                 ctx.quadraticCurveTo(h.ctrlX + shakeX, h.ctrlY + shakeY, h.tipX + shakeX, h.tipY + shakeY);
                 ctx.stroke();
             }
 
-            // 3. 現在指で掴んで引っ張っている1本を最前面に描画
             if (pointerState.grabbedHair && pointerState.grabbedHair.active) {
                 const gh = pointerState.grabbedHair;
                 ctx.fillStyle = 'rgba(239, 68, 68, 0.75)';
@@ -986,14 +1094,14 @@
                 ctx.fill();
 
                 ctx.strokeStyle = '#fbbf24';
-                ctx.lineWidth = 3.2;
+                ctx.lineWidth = baseLineWidth + 1.8;
                 ctx.beginPath();
                 ctx.moveTo(gh.rootX + shakeX, gh.rootY + shakeY);
                 ctx.quadraticCurveTo(gh.ctrlX + shakeX, gh.ctrlY + shakeY, gh.tipX, gh.tipY);
                 ctx.stroke();
 
                 ctx.strokeStyle = '#111111';
-                ctx.lineWidth = 1.8;
+                ctx.lineWidth = baseLineWidth + 0.4;
                 ctx.beginPath();
                 ctx.moveTo(gh.rootX + shakeX, gh.rootY + shakeY);
                 ctx.quadraticCurveTo(gh.ctrlX + shakeX, gh.ctrlY + shakeY, gh.tipX, gh.tipY);
@@ -1043,7 +1151,8 @@
                 } else if (p.type === 'hair') {
                     p.vy += 0.18; p.angle += p.vAngle;
                     ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-                    ctx.strokeStyle = '#18181b'; ctx.lineWidth = 1.8;
+                    ctx.strokeStyle = '#18181b';
+                    ctx.lineWidth = currentMode === 'BEARD' ? 2.4 : 1.8;
                     ctx.beginPath();
                     ctx.moveTo(-12, 0); ctx.quadraticCurveTo(0, -4, 12, 0);
                     ctx.stroke();
@@ -1078,10 +1187,16 @@
         const powerMeterBox = document.getElementById('powerMeterBox');
         const powerBarFill = document.getElementById('powerBarFill');
         const powerLabel = document.getElementById('powerLabel');
+        const beardRegrowBox = document.getElementById('beardRegrowBox');
+        const beardRegrowText = document.getElementById('beardRegrowText');
+        const beardRegrowFill = document.getElementById('beardRegrowFill');
 
         function updateBestTimeDisplay() {
             const best = localStorage.getItem('hair2d_best_10k');
             document.getElementById('bestTimeDisplay').textContent = best ? `${parseFloat(best).toFixed(2)} 秒` : '--.-- 秒';
+
+            const bestBeard = localStorage.getItem('beard2d_best');
+            document.getElementById('bestBeardTimeDisplay').textContent = bestBeard ? `${parseFloat(bestBeard).toFixed(2)} 秒` : '--.-- 秒';
         }
 
         function updateCurrencyAndShopUI() {
@@ -1172,7 +1287,7 @@
         }
 
         document.getElementById('openShopBtn').addEventListener('click', openShop);
-        document.getElementById('inGameRetryBtn').addEventListener('click', startGame);
+        document.getElementById('inGameRetryBtn').addEventListener('click', () => startGame(currentMode));
 
         /**
          * 裏コマンド（プチっと爽快！11回タップ＆パスワード「Head0」）
@@ -1198,13 +1313,19 @@
             const inputEl = document.getElementById('secretInput');
             const inputVal = inputEl.value.trim();
 
+            // スマホ・iPadでの画面ズームやスクロールズレを防止・リセット
+            inputEl.blur();
+            window.scrollTo(0, 0);
+
             if (inputVal === 'Head0') {
-                TOTAL_HAIRS = 100000;
+                secretUnlocked100k = true;
+                document.getElementById('hairBtnBadge').textContent = '100,000本';
+                document.getElementById('beardBtnBadge').textContent = '15,000本〜';
                 sfx.playClear();
                 document.getElementById('secretBox').style.display = 'none';
                 inputEl.value = '';
                 secretTapCount = 0;
-                startGame();
+                startGame('HAIR');
             } else {
                 sfx.playBleed();
                 inputEl.value = '';
@@ -1215,9 +1336,25 @@
         /**
          * ゲーム進行＆抜去判定
          */
-        function startGame() {
+        function startGame(mode = 'HAIR') {
             sfx.init();
             resetExplosions();
+            currentMode = mode;
+
+            if (currentMode === 'BEARD') {
+                TOTAL_HAIRS = secretUnlocked100k ? 15000 : 1500;
+                beardRegrowTimer = BEARD_REGROW_INTERVAL;
+                beardRegrowBox.classList.remove('hidden');
+                document.getElementById('remainLabel').textContent = 'のこり髭';
+                document.getElementById('currencyLabel').textContent = '所持髭 (通貨)';
+            } else {
+                TOTAL_HAIRS = secretUnlocked100k ? 100000 : 10000;
+                beardRegrowBox.classList.add('hidden');
+                document.getElementById('remainLabel').textContent = 'のこり毛根';
+                document.getElementById('currencyLabel').textContent = '所持毛髪 (通貨)';
+            }
+
+            initialTargetHairs = TOTAL_HAIRS;
             remainingHairs = TOTAL_HAIRS;
             hairCurrency = 0;
             bloodLevel = 0;
@@ -1243,11 +1380,15 @@
 
             remainCountEl.textContent = remainingHairs.toLocaleString();
             timerDisplayEl.innerHTML = `0.00<span class="text-xs ml-0.5 text-gray-400">秒</span>`;
+            beardRegrowText.textContent = `${BEARD_REGROW_INTERVAL.toFixed(1)}秒`;
+            beardRegrowFill.style.width = '100%';
         }
 
         function backToTitle() {
             resetExplosions();
             gameState = 'TITLE';
+            currentMode = 'HAIR';
+            TOTAL_HAIRS = secretUnlocked100k ? 100000 : 10000;
             hud.classList.add('hidden');
             bottomControls.classList.add('hidden');
             resultScreen.classList.add('hidden');
@@ -1341,7 +1482,6 @@
             bottomControls.classList.add('hidden');
             sfx.playGameOver();
 
-            // 1. ダイナミックな血しぶき噴射（大小300個の血の粒が四方八方に飛び散る！）
             for (let i = 0; i < 300; i++) {
                 const angle = Math.random() * Math.PI * 2;
                 const spd = 3 + Math.random() * 28;
@@ -1356,7 +1496,6 @@
                 });
             }
 
-            // 2. 画面（カメラレンズ）にベチャッと張り付いて垂れ落ちる大量の血痕
             for (let i = 0; i < 65; i++) {
                 screenSplats.push({
                     x: Math.random() * width,
@@ -1366,7 +1505,6 @@
                 });
             }
 
-            // 3. 1.4秒後にゲームオーバー画面を表示
             setTimeout(() => {
                 document.getElementById('gameOverRemain').textContent = remainingHairs.toLocaleString();
                 gameOverScreen.classList.remove('hidden');
@@ -1384,7 +1522,7 @@
             bottomControls.classList.add('hidden');
             comboBoxEl.classList.add('opacity-0');
 
-            const storageKey = 'hair2d_best_10k';
+            const storageKey = currentMode === 'BEARD' ? 'beard2d_best' : 'hair2d_best_10k';
             const prevBest = localStorage.getItem(storageKey);
             let isNewRecord = false;
             if (!prevBest || elapsedTime < parseFloat(prevBest)) {
@@ -1393,6 +1531,9 @@
             }
 
             setTimeout(() => {
+                document.getElementById('resultSubText').textContent = currentMode === 'BEARD'
+                    ? '増殖する剛毛ヒゲをすべて抜き去りツルツル！'
+                    : 'すべて抜き去りピッカピカ！';
                 document.getElementById('finalTime').innerHTML = `${elapsedTime.toFixed(2)}<span class="text-xl text-gray-400 ml-1">秒</span>`;
                 document.getElementById('finalMaxCombo').textContent = maxCombo;
                 document.getElementById('finalBlood').textContent = `${Math.round(bloodLevel)}%`;
@@ -1404,7 +1545,7 @@
         }
 
         /**
-         * スワイプ操作（掴んだ1本だけをキャッシュ画像から切り離す）
+         * スワイプ操作
          */
         const pointerState = {
             isDown: false, x: 0, y: 0, prevX: 0, prevY: 0, startX: 0, startY: 0,
@@ -1414,7 +1555,7 @@
         function grabHair(hair) {
             hair.isGrabbed = true;
             pointerState.grabbedHair = hair;
-            hairCacheDirty = true; // 掴んだ1本をキャッシュ画像から消す
+            hairCacheDirty = true;
             powerMeterBox.classList.remove('opacity-0');
         }
 
@@ -1550,6 +1691,18 @@
             if (gameState === 'PLAYING' && timerStarted) {
                 elapsedTime = (now - startTime - pausedDuration) / 1000;
                 timerDisplayEl.innerHTML = `${elapsedTime.toFixed(2)}<span class="text-xs ml-0.5 text-gray-400">秒</span>`;
+
+                // ★髭ver専用：15秒ごとに残存髭が1.5倍に増殖！
+                if (currentMode === 'BEARD' && remainingHairs > 0) {
+                    beardRegrowTimer -= dt;
+                    if (beardRegrowTimer <= 0) {
+                        regrowBeard1_5x();
+                        beardRegrowTimer = BEARD_REGROW_INTERVAL;
+                    }
+                    const pct = Math.max(0, (beardRegrowTimer / BEARD_REGROW_INTERVAL) * 100);
+                    beardRegrowFill.style.width = `${pct}%`;
+                    beardRegrowText.textContent = `${beardRegrowTimer.toFixed(1)}秒`;
+                }
             }
 
             if (combo >= 2 && now - lastPluckTime > 1100) {
