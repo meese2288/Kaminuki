@@ -134,11 +134,11 @@
 
     <!-- 下部コントロール -->
     <div id="bottomControls" class="hidden absolute bottom-3 left-0 w-full px-4 flex justify-between items-end z-20 pointer-events-none">
-        <button id="inGameRetryBtn" class="pointer-events-auto bg-gray-800/90 hover:bg-gray-700 text-gray-200 font-bold py-2.5 px-4 rounded-full shadow-lg border border-gray-500 text-xs sm:text-sm btn-pop">
+        <button id="inGameRetryBtn" onclick="startGame(currentMode)" class="pointer-events-auto bg-gray-800/90 hover:bg-gray-700 text-gray-200 font-bold py-2.5 px-4 rounded-full shadow-lg border border-gray-500 text-xs sm:text-sm btn-pop">
             やりなおす
         </button>
 
-        <button id="openShopBtn" class="pointer-events-auto bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black py-3 px-5 rounded-full shadow-xl border-2 border-white text-sm sm:text-base btn-pop flex items-center gap-2">
+        <button id="openShopBtn" onclick="openShop()" class="pointer-events-auto bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black py-3 px-5 rounded-full shadow-xl border-2 border-white text-sm sm:text-base btn-pop flex items-center gap-2">
             <span>🛒 毛根アップグレード</span>
             <span id="shopBadge" class="bg-yellow-400 text-gray-900 text-xs px-2 py-0.5 rounded-full font-black">強化可</span>
         </button>
@@ -518,6 +518,7 @@
         let headRadiusX = 140, headRadiusY = 175;
 
         function resizeCanvas() {
+            if (window.innerWidth <= 0 || window.innerHeight <= 0) return;
             dpr = Math.min(window.devicePixelRatio || 1, 2);
             width = window.innerWidth;
             height = window.innerHeight;
@@ -1182,6 +1183,8 @@
          * 髪の毛＆髭の超軽量描画＆物理更新
          */
         function updateAndDrawHairs(shakeX, shakeY, now) {
+            if (width <= 0 || height <= 0 || hairCacheCanvas.width <= 0 || hairCacheCanvas.height <= 0) return;
+
             if (hairCacheDirty) {
                 rebuildHairCache();
             }
